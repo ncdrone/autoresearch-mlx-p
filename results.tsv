@@ -13,3 +13,15 @@ d480927	1.384416	21.2	keep	WARMUP_RATIO=0.05 (3307 steps)
 6ed6c8c	1.382225	21.2	keep	WARMDOWN_RATIO=0.7 (small gain with smaller batch)
 bbf6053	1.386944	21.2	discard	UNEMBEDDING_LR=0.008 (slightly worse)
 f4f254e	1.364775	21.2	keep	WEIGHT_DECAY=0.1
+4ae1f00	1.469661	21.2	discard	WEIGHT_DECAY=0.05
+8041cc0	1.375271	21.2	discard	ADAM_BETAS=(0.9,0.95)
+7ff234f	1.377688	21.2	discard	depth=3
+19fd6bf	1.390671	22.7	discard	SwiGLU MLP
+5a34e2a	1.368323	20.7	discard	MLP 3x expansion
+552237c	1.457743	21.1	discard	disable VE
+75c048e	1.387153	21.2	discard	HEAD_DIM=64
+54e8796	1.386557	21.2	discard	FINAL_LR_FRAC=0.1
+7b86a0e	1.377283	21.2	discard	cosine schedule
+3e4ae5a	1.367006	21.2	discard	EMBEDDING_LR=1.0
+9ba3ad5	1.512926	23.8	discard	depth=5 (too big)
+024a257	1.360697	21.2	keep	all-global attention WINDOW_PATTERN=L
