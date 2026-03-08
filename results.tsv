@@ -27,3 +27,4 @@ f4f254e	1.364775	21.2	keep	WEIGHT_DECAY=0.1
 024a257	1.360697	21.2	keep	all-global attention WINDOW_PATTERN=L
 b73fb50	1.377779	21.2	discard	GQA n_kv_head=1 (too aggressive)
 1e30d2c	1.339658	21.2	keep	MATRIX_LR=0.02 (big improvement with small batch)
+c9d45f0	1.322685	21.2	keep	MATRIX_LR=0.01 (even better!)
