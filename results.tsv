@@ -28,3 +28,7 @@ f4f254e	1.364775	21.2	keep	WEIGHT_DECAY=0.1
 b73fb50	1.377779	21.2	discard	GQA n_kv_head=1 (too aggressive)
 1e30d2c	1.339658	21.2	keep	MATRIX_LR=0.02 (big improvement with small batch)
 c9d45f0	1.322685	21.2	keep	MATRIX_LR=0.01 (even better!)
+438f7ef	1.337809	21.2	discard	MATRIX_LR=0.005 (too low)
+f12f8f8	1.324894	21.2	discard	EMBEDDING_LR=0.3
+4d5687e	1.324495	21.2	discard	UNEMBEDDING_LR=0.002
+0da5d3e	1.313485	21.2	keep	VE on every layer (15.7M params vs 11.5M)
