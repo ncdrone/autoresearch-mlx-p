@@ -1,2 +1,5 @@
 commit	val_bpb	memory_gb	status	description
 6446f8d	1.664515	21.2	keep	baseline depth=4 on M4 Max 128GB
+cf0de6b	1.996328	23.9	discard	depth=6 (176 steps vs 366 - too slow)
+bac14dd	1.671310	21.2	discard	WARMDOWN_RATIO=0.7 (marginally worse)
+3dedc45	1.616729	21.2	keep	EMBEDDING_LR=0.7
