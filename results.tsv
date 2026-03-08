@@ -5,3 +5,4 @@ bac14dd	1.671310	21.2	discard	WARMDOWN_RATIO=0.7 (marginally worse)
 3dedc45	1.616729	21.2	keep	EMBEDDING_LR=0.7
 45cac30	1.678899	21.2	discard	DEVICE_BATCH_SIZE=32 (worse grad signal)
 4fdf232	1.567910	21.2	keep	TOTAL_BATCH_SIZE=2^15 (749 steps vs 377)
+1088d31	1.531544	21.2	keep	TOTAL_BATCH_SIZE=2^14 DEVICE_BATCH=8 (1567 steps)
