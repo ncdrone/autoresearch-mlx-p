@@ -11,3 +11,5 @@ d4f0bee	1.583597	21.2	discard	TOTAL_BATCH_SIZE=2^12 (too noisy - 6234 steps)
 cb1cabd	1.425945	21.2	discard	MATRIX_LR=0.06 (flat - no improvement)
 d480927	1.384416	21.2	keep	WARMUP_RATIO=0.05 (3307 steps)
 6ed6c8c	1.382225	21.2	keep	WARMDOWN_RATIO=0.7 (small gain with smaller batch)
+bbf6053	1.386944	21.2	discard	UNEMBEDDING_LR=0.008 (slightly worse)
+f4f254e	1.364775	21.2	keep	WEIGHT_DECAY=0.1
