@@ -119,10 +119,16 @@ class Block(nn.Module):
         super().__init__()
         self.attn = CausalSelfAttention(config, layer_idx)
         self.mlp = MLP(config)
+        self.n_shift = config.n_embd // 4
 
     def __call__(self, x, ve, mask):
         x = x + self.attn(norm(x), ve, mask)
-        x = x + self.mlp(norm(x))
+        # Token shifting: causal shift of 25% channels for local MLP context
+        ns = self.n_shift
+        pad = mx.zeros((x.shape[0], 1, ns))
+        shifted = mx.concatenate([pad, x[:, :-1, :ns]], axis=1)
+        x_mlp = mx.concatenate([shifted, x[:, :, ns:]], axis=-1)
+        x = x + self.mlp(norm(x_mlp))
         return x
 
 
