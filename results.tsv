@@ -134,3 +134,5 @@ a5113e3	1.309761	21.2	discard	WARMUP_RATIO=0.1 (0.05 still better with larger ba
 8772654	1.298870	21.2	discard	WEIGHT_DECAY=0.2 (too much - 0.15 is better)
 75c461d	1.296038	21.2	discard	WEIGHT_DECAY=0.12 (close but 0.15 still better)
 d795cb4	1.294141	21.2	keep	WEIGHT_DECAY=0.18 (even better regularization)
+c4b2443	1.295999	21.2	discard	WEIGHT_DECAY=0.17 (0.18 still better)
+d7eb27f	1.289889	21.2	keep	WEIGHT_DECAY=0.19 (sweet spot for larger batch)
