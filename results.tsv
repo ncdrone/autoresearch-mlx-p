@@ -57,3 +57,6 @@ edf826b	1.324174	21.2	discard	remove initial embedding norm
 934282c	1.342991	21.2	discard	remove VE gate (direct add)
 b5b00f6	1.339569	21.2	discard	WARMUP_RATIO=0.02 (too short)
 f5ae1a2	1.312965	21.2	keep	train seq_len=1024 batch=8 (3496 steps)
+26f8fee	1.356504	21.2	discard	train seq_len=512 (too short for 2048 eval)
+a0c5b0b	1.334709	21.2	discard	TOTAL_BATCH=2^12 + seq_len=1024 (too noisy)
+617f545	1.307805	21.2	keep	RoPE base=50000 (length extrapolation)
