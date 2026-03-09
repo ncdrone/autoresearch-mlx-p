@@ -348,6 +348,11 @@ class AdamW:
         for path, config in self.param_config.items():
             config["lr"] = self.initial_lrs[path] * multiplier
 
+    def set_wd_multiplier(self, multiplier):
+        for path, config in self.param_config.items():
+            if config["weight_decay"] > 0:
+                config["weight_decay"] = WEIGHT_DECAY * multiplier
+
     @property
     def state(self):
         arrays = []
@@ -467,6 +472,8 @@ while True:
 
     progress = min(total_training_time / TIME_BUDGET, 1.0)
     lrm = get_lr_multiplier(progress)
+    wd_mult = 0.5 + 0.5 * progress  # WD warmup: 50% -> 100%
+    optimizer.set_wd_multiplier(wd_mult)
     optimizer.set_lr_multiplier(lrm)
     optimizer.update(model, accum_grads)
     mx.eval(model.parameters(), *optimizer.state)
