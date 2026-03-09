@@ -156,3 +156,7 @@ b4e7add	1.283301	21.7	discard	EMBEDDING_LR=0.8 + token shifting (0.7 still bette
 956a373	1.302070	26.2	discard	learned causal depthwise conv in MLP (too slow 1548 steps + 26GB)
 448b025	1.283881	21.7	discard	token shifting before both attn+MLP (MLP-only better)
 1f15443	1.279807	21.7	keep	FINAL_LR_FRAC=0.01 (tiny residual LR at end)
+d8338e3	1.282158	21.7	discard	FINAL_LR_FRAC=0.02 (too much - 0.01 better)
+c161d4a	1.280471	21.7	discard	FINAL_LR_FRAC=0.005 (0.01 still better)
+0aa94d3	1.281031	21.7	discard	RoPE base=55000 (50000 still optimal)
+48fc8d4	1.279629	21.7	keep	x0_lambdas init=0.05 (slightly better init)
