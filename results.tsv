@@ -32,3 +32,28 @@ c9d45f0	1.322685	21.2	keep	MATRIX_LR=0.01 (even better!)
 f12f8f8	1.324894	21.2	discard	EMBEDDING_LR=0.3
 4d5687e	1.324495	21.2	discard	UNEMBEDDING_LR=0.002
 0da5d3e	1.313485	21.2	keep	VE on every layer (15.7M params vs 11.5M)
+8f7fad2	1.323356	21.2	discard	WARMUP_RATIO=0.1
+6e5cd73	1.318389	21.2	discard	softcapping 30
+a582afb	1.332958	21.2	discard	ADAM_BETAS=(0.8,0.99)
+7cd81c7	1.316687	21.2	discard	WEIGHT_DECAY=0.15
+26a6cc7	1.325744	21.2	discard	grad clipping (overhead)
+c0ff6ed	1.322452	21.2	discard	MATRIX_LR=0.015
+3cf643c	1.317703	21.2	discard	WARMDOWN_RATIO=0.8
+f48c1ac	1.317579	21.2	discard	SCALAR_LR=0.1
+cbb9666	1.315112	21.2	discard	x0_lambdas init=0.0
+9d9c6d7	1.315352	21.2	discard	x0_lambdas init=0.2
+b6de001	1.317096	21.2	discard	remove logit softcapping
+e19afa3	1.327282	21.2	discard	depth=5 ASPECT_RATIO=50 (same dim 2600 steps)
+5c960dc	1.323628	22.2	discard	MLP 6x expansion (2824 steps)
+d3842a1	1.324273	21.2	discard	softcapping 12 (too tight)
+d4be212	1.340982	22.7	discard	parallel attn+mlp (PaLM-style)
+afb4a82	1.320246	21.2	discard	MATRIX_LR=0.008
+d50cee7	1.321697	21.2	discard	EMBEDDING_LR=0.9
+8cb1431	1.335262	21.2	discard	GELU activation
+8dc8c8c	1.329219	21.2	discard	z-loss regularization 1e-4
+edf826b	1.324174	21.2	discard	remove initial embedding norm
+8c4736f	1.325361	21.2	discard	precompute VE embeddings (slower 2883 steps)
+0c8957e	1.646863	21.2	discard	remove QK norm (catastrophic)
+934282c	1.342991	21.2	discard	remove VE gate (direct add)
+b5b00f6	1.339569	21.2	discard	WARMUP_RATIO=0.02 (too short)
+f5ae1a2	1.312965	21.2	keep	train seq_len=1024 batch=8 (3496 steps)
