@@ -60,3 +60,6 @@ f5ae1a2	1.312965	21.2	keep	train seq_len=1024 batch=8 (3496 steps)
 26f8fee	1.356504	21.2	discard	train seq_len=512 (too short for 2048 eval)
 a0c5b0b	1.334709	21.2	discard	TOTAL_BATCH=2^12 + seq_len=1024 (too noisy)
 617f545	1.307805	21.2	keep	RoPE base=50000 (length extrapolation)
+9befa67	1.314388	21.2	discard	RoPE base=100000 (too high)
+c1e31b4	1.320685	21.2	discard	RoPE base=30000
+0dc73c1	1.298472	21.2	keep	MATRIX_LR=0.008 (re-tuned for seq=1024)
