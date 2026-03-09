@@ -131,3 +131,6 @@ e546721	1.310116	21.2	discard	MATRIX_LR=0.010 (0.008 still optimal with 2^14 bat
 c03f064	1.311166	21.2	discard	DEVICE_BATCH=32 TOTAL_BATCH=2^15 (too few steps 947)
 a5113e3	1.309761	21.2	discard	WARMUP_RATIO=0.1 (0.05 still better with larger batch)
 7a5839c	1.295048	21.2	keep	WEIGHT_DECAY=0.15 (bigger batch benefits from more regularization)
+8772654	1.298870	21.2	discard	WEIGHT_DECAY=0.2 (too much - 0.15 is better)
+75c461d	1.296038	21.2	discard	WEIGHT_DECAY=0.12 (close but 0.15 still better)
+d795cb4	1.294141	21.2	keep	WEIGHT_DECAY=0.18 (even better regularization)
