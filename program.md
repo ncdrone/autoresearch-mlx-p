@@ -113,3 +113,39 @@ The idea is that you are a completely autonomous researcher trying things out. I
 **NEVER STOP**: Once the experiment loop has begun (after the initial setup), do NOT pause to ask the human if you should continue. Do NOT ask "should I keep going?" or "is this a good stopping point?". The human might be asleep, or gone from a computer and expects you to continue working *indefinitely* until you are manually stopped. You are autonomous. If you run out of ideas, think harder — read papers referenced in the code, re-read the in-scope files for new angles, try combining previous near-misses, try more radical architectural changes. The loop runs until the human interrupts you, period.
 
 As an example use case, a user might leave you running while they sleep. If each experiment takes you ~7 minutes then you can run approx 8-9/hour, for a total of about 70 over the duration of the average human sleep. The user then wakes up to experimental results, all completed by you while they slept!
+
+## Cross-Pollination Protocol
+
+An ANE agent is running experiments on the same Mac. Check its findings before each experiment.
+
+### Before Each Experiment
+
+1. Run: `python3 /Users/dan/Dev/autoresearch-ANE/scripts/read_gossip.py --agent mlx --n 20`
+2. Look for ANE findings with status "keep" — these worked on different hardware
+3. Reason about WHY the finding worked. ANE uses pure Adam (not Muon) and longer runs.
+
+### What transfers from ANE → MLX (model-level):
+- LR ratios between param groups (split LR, embedding LR scale)
+- Initialization strategies (zero-init output projections)
+- Regularization (logit softcapping thresholds, weight decay values)
+- Activation stability patterns (if ANE found x>30 at some config, MLX might too)
+
+### What does NOT transfer (framework-level):
+- Absolute LR values (MLX uses Muon+AdamW, ANE uses pure Adam)
+- Step counts (5-min budget vs overnight)
+- Hardware constraints (ANE has fixed IOSurface layout)
+
+### After Each Experiment
+
+Log your result to the shared gossip file:
+
+```bash
+python3 /Users/dan/Dev/autoresearch-ANE/scripts/log_gossip.py \
+    --agent mlx \
+    --val-bpb <VAL_BPB> \
+    --status <keep|discard|crash> \
+    --description "<what you tried>" \
+    --lesson "<why it worked or didn't>"
+```
+
+The `lesson` field is the most important — explain WHY your result happened, not just WHAT you changed.
