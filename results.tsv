@@ -63,3 +63,55 @@ a0c5b0b	1.334709	21.2	discard	TOTAL_BATCH=2^12 + seq_len=1024 (too noisy)
 9befa67	1.314388	21.2	discard	RoPE base=100000 (too high)
 c1e31b4	1.320685	21.2	discard	RoPE base=30000
 0dc73c1	1.298472	21.2	keep	MATRIX_LR=0.008 (re-tuned for seq=1024)
+ed75f58	1.306436	21.2	discard	MATRIX_LR=0.006
+26df0f6	1.315958	21.2	discard	WEIGHT_DECAY=0.15 (re-try)
+c4fbaf0	1.311516	21.2	discard	Muon optimizer LR=0.02 (2873 steps - NS overhead)
+600de54	1.333598	21.2	discard	Muon LR=0.04 (worse + slow)
+4d88033	1.318408	21.2	discard	EMBEDDING_LR=0.5
+4612880	1.317125	21.2	discard	ADAM_BETAS=(0.85,0.95)
+b6e5850	1.306786	21.2	discard	MATRIX_LR=0.009
+7a373f9	1.323953	21.2	discard	UNEMBEDDING_LR=0.006
+61eeb40	1.308760	21.2	discard	WARMDOWN_RATIO=0.6
+d3e1451	1.388615	26.5	discard	dim=512 (37.7M params too slow 1640 steps)
+6006eb8	1.321859	21.7	discard	MLP 5x expansion (3376 steps)
+8400add	1.317910	21.2	discard	remove x0 residual connections (simpler but worse)
+9ade721	1.308625	21.2	discard	RoPE traditional=False (LLaMA-style interleaving)
+1274761	1.347367	21.2	discard	label smoothing 0.1 (too much regularization)
+c06e266	1.309603	21.2	discard	x0_lambdas init=0.3
+f1f9523	3.813132	21.2	discard	tied embeddings (catastrophic - init scale mismatch)
+8a2b575	1.340096	21.2	discard	seq=768 + RoPE=80000 + batch=6144 (4903 steps but too much extrapolation)
+33c6041	1.317111	21.2	discard	MATRIX_LR=0.0075
+609166f	1.338933	23.1	discard	depth=5 + MLP 3x (29.4M params too slow 2062 steps)
+060f9f0	1.317451	21.2	discard	RoPE base=60000
+4c1defd	1.337488	21.2	discard	VE on alternate layers only (0 and 2)
+ab7c2b3	1.327282	21.2	discard	compressed VE dim=128 with projection
+3c3259b	1.317582	21.2	discard	simple scalar VE gate (worse than per-head gate)
+6366dea	1.314464	21.2	discard	EMBEDDING_LR=0.8
+61d806e	1.320440	21.7	discard	MLP-first block order (mlp then attn)
+de2f244	1.318711	21.2	discard	softcapping 20 (wider range)
+55c7cf1	1.302379	21.2	discard	shared VE across layers (9.4M params - close but not better)
+04d3a8d	1.341356	23.8	discard	shared VE + depth=5 (18.3M 1983 steps too slow)
+88117fb	1.322715	21.2	discard	shared VE + MATRIX_LR=0.01 (worse than 0.008)
+91f9e00	1.317247	21.2	discard	random seed=137 (seed variance ~0.019)
+f40af26	1.314240	21.2	discard	VE gate channels 64 (from 32)
+96a1d55	1.320825	21.2	discard	fused QKV projection (no speed benefit on MLX)
+1e0aa94	1.311243	21.2	discard	WARMUP_RATIO=0.03
+d654f60	1.310043	21.2	discard	WARMDOWN_RATIO=0.5
+8f6b87c	1.314637	21.2	discard	UNEMBEDDING_LR=0.003
+b403180	1.323865	21.2	discard	VE weight decay 0.01
+a73dc44	1.311828	21.2	discard	small random init for proj weights (not zero)
+ee7a103	1.315755	21.2	discard	ADAM_BETAS=(0.85 0.98) + WEIGHT_DECAY=0.12
+413a82d	1.310491	21.2	discard	RoPE base=45000
+a4997fc	1.311030	21.2	discard	SCALAR_LR=1.0
+b6837c0	1.305975	21.2	discard	TOTAL_BATCH_SIZE=2^14 (1835 steps close but not better)
+903d11c	1.316308	21.2	discard	TOTAL_BATCH=2^14 + MATRIX_LR=0.016 (LR too high)
+de27add	1.318124	21.2	discard	TOTAL_BATCH=2^14 + MATRIX_LR=0.012 (sqrt scaling)
+1acd382	1.342135	21.2	discard	intermediate layer loss (0.1 weight after layer 2)
+3d64483	1.308726	21.2	discard	norm-before-RoPE (worse positional signal)
+6df3aab	1.338573	21.3	discard	EMA 0.999 model weights (too aggressive for 3500 steps)
+c1376b7	1.352184	36.2	discard	label smoothing 0.01 (huge memory overhead from log_probs)
+f0d4356	1.373246	21.2	discard	HEAD_DIM=64 (4 heads still worse - capacity > diversity)
+242186d	1.325817	21.2	discard	seq=768 + batch=6144 (4895 steps but too much extrapolation)
+ac231cc	1.317442	21.2	discard	per-layer LR scaling 0.7x-1.3x (uniform is better)
+eb6d63d	1.324746	21.2	discard	attention scale=1.0 (too sharp with QK norm)
+d6f6a6c	1.298273	21.2	keep	attention scale=1/sqrt(32) (slightly sharper)

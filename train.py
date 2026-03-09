@@ -96,7 +96,7 @@ class CausalSelfAttention(nn.Module):
         q = norm(self.rope(q))
         k = norm(self.rope(k))
 
-        scale = 1.0 / math.sqrt(self.head_dim)
+        scale = 1.0 / math.sqrt(32)
         y = mx.fast.scaled_dot_product_attention(q, k, v, scale=scale, mask=mask)
         y = y.transpose(0, 2, 1, 3).reshape(batch_size, seq_len, -1)
         return self.c_proj(y)
