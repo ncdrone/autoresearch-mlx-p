@@ -183,3 +183,4 @@ debd9b9	1.289421	21.7	discard	token shifting at embedding level (hurts initial r
 d6aed44	1.277769	21.7	keep	remove logit softcapping (simpler + faster + better)
 780f373	1.277043	21.7	keep	MATRIX_LR=0.010 (optimal shifted after softcap removal)
 638644c	1.273094	21.7	keep	EMBEDDING_LR=1.0 (big gain after softcap removal)
+6b63a90	1.268863	21.7	keep	EMBEDDING_LR=1.2 (continuing to improve)
