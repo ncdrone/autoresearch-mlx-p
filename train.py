@@ -378,7 +378,7 @@ WARMDOWN_RATIO = 0.6
 FINAL_LR_FRAC = 0.01
 
 # Model size
-DEPTH = 5
+DEPTH = 4
 DEVICE_BATCH_SIZE = 16
 TRAIN_SEQ_LEN = 1024
 FINAL_EVAL_BATCH_SIZE = 256
@@ -410,7 +410,7 @@ config = GPTConfig(
     vocab_size=vocab_size,
     n_layer=DEPTH,
     n_head=model_dim // HEAD_DIM,
-    n_kv_head=1,
+    n_kv_head=model_dim // HEAD_DIM,
     n_embd=model_dim,
     window_pattern=WINDOW_PATTERN,
 )
