@@ -192,3 +192,8 @@ ac9edf8	1.274134	21.7	keep	DEPTH=5 + GQA 1 KV head (dim=256 more depth)
 6baa796	1.287090	21.7	discard	SWA in last 30% of training (worse - warmdown already handles this)
 2f7e38c	1.304672	24.5	discard	wider model DEPTH=4 dim=384 3 heads (too slow 1376 steps)
 b645bf3	1.280224	21.7	keep	simplify to DEPTH=4 MHA (revert noise keep - same perf simpler)
+533e82b	1.494619	21.7	discard	Lion optimizer (sign-based updates catastrophic)
+6b2cdde	1.279973	21.7	discard	bfloat16 weight matrices (no speedup on M4 Max)
+fbffb94	1.313698	21.7	discard	cosine annealing with 3 warm restarts (restarts hurt)
+39dd1c3	1.287732	21.7	discard	DEPTH=4 GQA n_kv_head=1 (MHA better with more KV capacity)
+0d1bd8a	1.274125	21.7	keep	ADAM_BETAS=(0.75 0.95) less momentum faster adaptation
